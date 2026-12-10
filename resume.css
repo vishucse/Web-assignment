@@ -1,0 +1,167 @@
+* { box-sizing: border-box; }
+
+:root {
+  --ink: #1f2937;
+  --muted: #5b6573;
+  --line: #dce2e9;
+  --blue: #1d4e89;
+  --pale: #f4f7fb;
+}
+
+body {
+  margin: 0;
+  background: #eef2f6;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.55;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand { color: var(--ink); font-size: 17px; font-weight: 700; }
+.topbar nav { display: flex; gap: 20px; }
+.topbar nav a { color: var(--muted); font-size: 14px; }
+.topbar nav a.active { color: var(--blue); font-weight: 700; }
+
+.container {
+  max-width: 1000px;
+  margin: 18px auto 40px;
+  padding: 0 28px;
+}
+
+.profile {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 30px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1 { margin: 0; font-size: clamp(27px, 4vw, 36px); line-height: 1.2; }
+.role { margin: 9px 0 17px; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
+
+.profile-photo {
+  width: 132px;
+  height: 158px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  flex: 0 0 auto;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.55fr;
+  gap: 18px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+.sidebar, .main-content {
+  display: grid;
+  gap: 16px;
+}
+
+.section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 21px 23px;
+}
+
+.section h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.section p { margin: 7px 0; font-size: 13px; color: var(--muted); }
+.plain-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+.plain-list li { margin: 5px 0; }
+
+.entry { padding: 0 0 14px; margin: 0 0 14px; border-bottom: 1px solid #edf0f4; }
+.entry:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.entry h3 { margin: 0; font-size: 14px; }
+.entry-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.entry-heading span { color: var(--blue); font-size: 12px; white-space: nowrap; }
+.entry .institution { color: var(--ink); margin: 4px 0; }
+.entry .detail, .entry .tags { font-size: 12px; margin: 3px 0 0; }
+.entry .tags { color: var(--blue); }
+
+.actions { text-align: center; margin: 22px 0; }
+.actions button {
+  border: 0;
+  border-radius: 5px;
+  background: var(--blue);
+  color: #fff;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.actions button:hover { background: #163d6c; }
+
+footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .topbar { align-items: flex-start; flex-direction: column; padding: 16px 20px; }
+  .container { padding: 0 16px; }
+  .profile { padding: 23px; align-items: flex-start; }
+  .profile-photo { width: 105px; height: 128px; }
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 460px) {
+  .profile { flex-direction: column-reverse; }
+  .profile-photo { width: 112px; height: 135px; }
+  .entry-heading { flex-direction: column; gap: 2px; }
+}
+
+@media print {
+  @page { size: A4; margin: 13mm; }
+  body { background: #fff; font-size: 11px; }
+  .topbar, .actions, footer { display: none; }
+  .container { max-width: none; margin: 0; padding: 0; }
+  .profile, .section { box-shadow: none; break-inside: avoid; }
+  .profile { padding: 18px 20px; }
+  .content-grid { grid-template-columns: 0.82fr 1.55fr; gap: 10px; margin-top: 10px; }
+  .sidebar, .main-content { gap: 10px; }
+  .section { padding: 13px 15px; }
+  .section h2 { font-size: 14px; margin-bottom: 9px; }
+  .section p, .plain-list { font-size: 10px; }
+  .entry h3 { font-size: 11px; }
+  .profile-photo { width: 105px; height: 125px; }
+  a { color: #1d4e89; }
+}
